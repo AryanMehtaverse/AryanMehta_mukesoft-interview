@@ -1,0 +1,32 @@
+1. i need to make a python project, which starts with asking username and password as input, and also validate it, once the user is logged in, it should show an admin panel which allows the user to see 3 modules, employee,department,task, each of these 3 modules- the admin should be able to add edit and delete
+
+2. which username have u given initially ?
+
+3. dont overcomplicate stuff keep it a basic dashboard, and also explain me the capabilities n workflow
+
+4.tell me the data fields for each module
+
+5.what is the id that is generated automatically and how can i see it
+
+6.what r the exsisiting validation rules u have put for me?
+
+7.id should be kept mandatory too, Could not add: FOREIGN KEY constraint failed." That message is less friendly than the first version, which said "No record with ID 101". bring back old method, 
+validate email format, Task status values, since you can type anything- this should pe p(pending) c(completed), Duplicate employees, so two "aryan" records are allowed.no two employees can have the exact 2 names. make the necessary changes for me
+
+8. remove any exsisting data so i can test it from scratch
+
+9.also do we really need a databse here?
+
+10. plain lists
+
+11.i want the date to be in just dd/mm/yy format
+
+12. ok this works now simply explain code to me
+
+13. it needs to be a web based, so i can put it on github later, i dont want it to run on terminal
+
+14.it took a number as a name input-?
+
+15.where is this in the code file which line?
+
+16. why is this giving an error?
