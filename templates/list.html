@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <h1>{{ m.title }}</h1>
+  <a class="btn" href="{{ url_for('add', key=key) }}">Add {{ m.singular|lower }}</a>
+</div>
+{% if rows %}
+<div class="scroll"><table>
+  <tr>{% for h in heads %}<th>{{ h }}</th>{% endfor %}<th></th></tr>
+  {% for rid, cells in rows %}
+  <tr>
+    {% for c in cells %}<td>{{ c }}</td>{% endfor %}
+    <td class="actions">
+      <a href="{{ url_for('edit', key=key, rid=rid) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', key=key, rid=rid) }}" onsubmit="return confirm('Delete this record?')">
+        <button class="danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p class="empty">No {{ m.title|lower }} yet. Add the first one.</p>
+{% endif %}
+{% endblock %}

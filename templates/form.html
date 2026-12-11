@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card">
+  <h1>{{ mode }} {{ m.singular|lower }}</h1>
+  {% for f in m.fields %}
+  {% set val = (values.get(f.name) or '')|string %}
+  <label>{{ f.label }}{% if f.required %} *{% endif %}
+    {% if f.type == 'link' %}
+      <select name="{{ f.name }}">
+        <option value="">Select...</option>
+        {% for r in data[f.ref] %}<option value="{{ r.id }}" {{ 'selected' if val == r.id|string }}>{{ r.id }} - {{ r.name }}</option>{% endfor %}
+      </select>
+    {% elif f.type == 'status' %}
+      <select name="{{ f.name }}">
+        {% for s in ['Pending', 'Completed'] %}<option {{ 'selected' if val == s }}>{{ s }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <input type="text" name="{{ f.name }}" value="{{ val }}" {% if f.type == 'date' %}placeholder="dd/mm/yy"{% endif %}>
+    {% endif %}
+  </label>
+  {% if errors.get(f.name) %}<div class="error">{{ errors[f.name] }}</div>{% endif %}
+  {% endfor %}
+  <div class="row">
+    <button class="btn">Save</button>
+    <a href="{{ url_for('module_list', key=key) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

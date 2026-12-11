@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  {% for k, mod in modules.items() %}
+  <a class="card stat" href="{{ url_for('module_list', key=k) }}">
+    <span class="num">{{ counts[k] }}</span> {{ mod.title }}
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
